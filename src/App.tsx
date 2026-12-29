@@ -1,7 +1,6 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
-import { Languages } from 'lucide-react';
-import { useInvite, useInviteLang } from './data/useInvite';
+import { AnimatePresence, MotionConfig } from 'framer-motion';
+import { useInvite } from './data/useInvite';
 import { ASSETS } from './data/assets';
 import { ambientAudio } from './utils/ambientMusic';
 
@@ -13,6 +12,7 @@ import { CouplePhoto } from './components/CouplePhoto';
 import { WeddingStory } from './components/WeddingStory';
 import { RsvpSection } from './components/RsvpSection';
 import { MusicButton } from './components/MusicButton';
+import { LanguagePicker } from './components/LanguagePicker';
 
 const FamilyText = lazy(() =>
   import('./components/FamilyText').then((m) => ({ default: m.FamilyText }))
@@ -31,14 +31,19 @@ export type InvitePhase = 'cover' | 'opening' | 'opened';
 
 export function App() {
   const INVITE_DATA = useInvite();
-  const { lang, setLang } = useInviteLang();
   const [phase, setPhase] = useState<InvitePhase>('cover');
   const [petalsEnabled] = useState(true);
   const [isMuted, setIsMuted] = useState(false);
   const mainRef = useRef<HTMLElement | null>(null);
 
-  // Lock page scroll on html and body until phase === "opened"
+  // Lock page scroll on html and body until phase === "opened" and always start at top
   useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    if (phase !== 'opened') {
+      window.scrollTo(0, 0);
+    }
     const overflowValue = phase === 'opened' ? '' : 'hidden';
     document.documentElement.style.overflow = overflowValue;
     document.body.style.overflow = overflowValue;
@@ -136,6 +141,8 @@ export function App() {
         <GoldenSparkles />
         <Petals active={phase === 'opened' && petalsEnabled} />
 
+        <LanguagePicker />
+
         {/* Screen 1: Tap-to-Open Palace Doors Cover */}
         <AnimatePresence>
           {phase !== 'opened' && (
@@ -175,24 +182,6 @@ export function App() {
             }}
             className="pointer-events-none absolute inset-y-0 right-0 z-20 w-10 opacity-70"
           />
-
-          {/* Language switch icon, top-right corner */}
-          {phase === 'opened' && (
-            <div className="pointer-events-none fixed inset-x-0 top-0 z-40 mx-auto h-0 w-full max-w-[430px]">
-              <motion.button
-                type="button"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.8, ease: 'easeOut' }}
-                onClick={() => setLang(lang === 'en' ? 'hi' : lang === 'hi' ? 'gu' : 'en')}
-                aria-label="Switch language between English, Hindi, and Gujarati"
-                title="English / हिन्दी / ગુજરાતી"
-                className="pointer-events-auto absolute right-3 top-[calc(env(safe-area-inset-top,0px)+12px)] flex h-10 w-10 items-center justify-center rounded-full border border-gold/55 bg-cream/90 text-deepgreen shadow-sm transition hover:bg-blush/35"
-              >
-                <Languages className="h-5 w-5" />
-              </motion.button>
-            </div>
-          )}
 
           {/* Screen 2: Couple Intro (min 100svh) */}
           <CoupleIntro phase={phase} />
