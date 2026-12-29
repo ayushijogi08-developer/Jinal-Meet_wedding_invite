@@ -13,6 +13,7 @@ import { WeddingStory } from './components/WeddingStory';
 import { RsvpSection } from './components/RsvpSection';
 import { MusicButton } from './components/MusicButton';
 import { LanguagePicker } from './components/LanguagePicker';
+import { ScrollGuide } from './components/ScrollGuide';
 
 const FamilyText = lazy(() =>
   import('./components/FamilyText').then((m) => ({ default: m.FamilyText }))
@@ -35,6 +36,20 @@ export function App() {
   const [petalsEnabled] = useState(true);
   const [isMuted, setIsMuted] = useState(false);
   const mainRef = useRef<HTMLElement | null>(null);
+
+  // Try starting ambient music on load, and retry on first user interaction if autoplay is blocked
+  useEffect(() => {
+    ambientAudio.start();
+    const resumeOnGesture = () => {
+      if (!ambientAudio.isMuted()) {
+        ambientAudio.start();
+      }
+    };
+    window.addEventListener('click', resumeOnGesture);
+    return () => {
+      window.removeEventListener('click', resumeOnGesture);
+    };
+  }, []);
 
   // Lock page scroll on html and body until phase === "opened" and always start at top
   useEffect(() => {
@@ -215,13 +230,13 @@ export function App() {
           </Suspense>
         </main>
 
+        {phase === 'opened' && <ScrollGuide />}
+
         {/* Tiny Floating Music Button (Bottom Right) */}
-        {phase === 'opened' && (
-          <MusicButton
-            isMuted={isMuted}
-            onToggle={() => setIsMuted(ambientAudio.toggleMute())}
-          />
-        )}
+        <MusicButton
+          isMuted={isMuted}
+          onToggle={() => setIsMuted(ambientAudio.toggleMute())}
+        />
       </div>
     </MotionConfig>
   );

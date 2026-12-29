@@ -2,7 +2,6 @@ import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ChevronDown } from 'lucide-react';
 import { useInvite, useInviteLang } from '../data/useInvite';
 import { ASSETS } from '../data/assets';
 
@@ -312,24 +311,6 @@ export function CoupleIntro({ phase }: CoupleIntroProps) {
             </>
           )}
         </div>
-
-        <motion.a
-          href="#family"
-          aria-label="Scroll down"
-          initial={{ opacity: 0, y: 8 }}
-          animate={
-            startIntro
-              ? { opacity: 1, y: [0, 6, 0] }
-              : { opacity: 0, y: 8 }
-          }
-          transition={{
-            opacity: { duration: 0.6, delay: startIntro ? 3.3 : 0 },
-            y: { duration: 1.8, delay: 4.5, repeat: Infinity, ease: 'easeInOut' },
-          }}
-          className="mt-2 inline-flex flex-col items-center rounded-full bg-cream/80 p-1.5 text-deepgreen shadow-sm"
-        >
-          <ChevronDown className="h-5 w-5 text-gold" />
-        </motion.a>
       </div>
     </section>
   );
