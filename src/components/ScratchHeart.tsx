@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { Hand, RotateCcw } from 'lucide-react';
 import { getWeddingDateParts } from '../data/invite';
-import { useInvite } from '../data/useInvite';
+import { useInvite, useInviteLang } from '../data/useInvite';
 import { useScratch } from '../hooks/useScratch';
 
 const CONFETTI_PETALS = Array.from({ length: 18 }, (_, i) => {
@@ -30,6 +30,11 @@ const PETAL_SHOWER = Array.from({ length: 34 }, (_, i) => ({
 export function ScratchHeart() {
   const INVITE_DATA = useInvite();
   const { dotDate, weekday } = getWeddingDateParts(INVITE_DATA.countdownTargetIso);
+  const { lang } = useInviteLang();
+  const dayName = new Intl.DateTimeFormat(`${lang}-IN`, {
+    weekday: 'long',
+    timeZone: 'Asia/Kolkata',
+  }).format(new Date(INVITE_DATA.countdownTargetIso));
   const {
     canvasRef,
     percentScratched,
@@ -135,7 +140,7 @@ export function ScratchHeart() {
             style={{ textShadow: '0 1px 3px rgba(120,40,40,0.55)' }}
             className="mt-1 font-script text-3xl text-cream"
           >
-            {weekday}
+            {dayName}
           </p>
         </div>
 
