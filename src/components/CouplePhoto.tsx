@@ -7,7 +7,7 @@ export function CouplePhoto() {
 
   return (
     <section className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-12 pt-[17svh] pb-12 text-center">
-      <img src="/images/couple-mandap.webp" alt="" className="absolute inset-0 h-full w-full object-cover" />
+      <img src="/images/couple-mandap.webp" loading="lazy" decoding="async" alt="" className="absolute inset-0 h-full w-full object-cover" />
       <motion.div
         initial={{ opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -23,6 +23,8 @@ export function CouplePhoto() {
 
         <img
           src={ASSETS.couplePhoto}
+          loading="lazy"
+          decoding="async"
           alt={`${INVITE_DATA.groom} and ${INVITE_DATA.bride}`}
           className="aspect-square w-full max-w-[320px] -my-4 scale-110 object-cover"
           style={{
