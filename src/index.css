@@ -1,0 +1,477 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    background-color: #FFF8EE;
+    color: #5A3E36;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-height: 100svh;
+    position: relative;
+    background: linear-gradient(180deg, #FFF8EE 0%, #FBE9DF 100%);
+  }
+
+  section[id],
+  footer[id] {
+    scroll-margin-top: 56px;
+  }
+}
+
+/* Subtle cotton stationery paper grain */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.045'/%3E%3C/svg%3E");
+}
+
+/* Luxury antique gold foil text gradient with 4s shine sweep */
+@keyframes goldShine {
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.gold-foil {
+  display: inline-block;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0.08em 0.12em;
+  margin: -0.08em -0.12em;
+  background: linear-gradient(135deg, #5E4210, #A8801F, #D4AC52, #8C6518, #5E4210);
+  background-size: 220% 220%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter: drop-shadow(0 0 4px rgba(255, 248, 238, 0.9));
+}
+
+.gold-foil-deep {
+  display: inline-block;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  background: linear-gradient(135deg, #5E4210, #A8801F, #D9B25A, #8C6518, #5E4210);
+  background-size: 220% 220%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter: drop-shadow(0 0 3px rgba(255, 248, 238, 0.95));
+}
+
+.gold-foil-shine {
+  animation: none;
+}
+
+/* Fine double-hairline stationery border */
+.stationery-frame {
+  box-shadow:
+    inset 0 0 0 1px rgba(201, 162, 75, 0.35),
+    inset 0 0 0 5px #FFF8EE,
+    inset 0 0 0 6px rgba(201, 162, 75, 0.16);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFF8EE;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 162, 75, 0.45);
+  border-radius: 9999px;
+}
+
+@keyframes gentleSway {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.floral-side-sway {
+  animation: gentleSway 7s ease-in-out infinite;
+}
+
+/* Smooth top/bottom 12% dissolve on section backgrounds */
+.section-bg-blend {
+  -webkit-mask-image: linear-gradient(to bottom,
+      transparent 0%,
+      black 12%,
+      black 88%,
+      transparent 100%);
+  mask-image: linear-gradient(to bottom,
+      transparent 0%,
+      black 12%,
+      black 88%,
+      transparent 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .floral-side-sway,
+  .gold-foil-shine {
+    animation: none;
+  }
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+/* ===== DESKTOP FULL SCREEN ===== */
+@media (min-width: 1024px) and (min-height: 500px) {
+  html {
+    scroll-snap-type: y mandatory;
+  }
+
+  section[id],
+  footer[id] {
+    scroll-margin-top: 0;
+  }
+
+  main.relative {
+    max-width: none;
+    border: 0;
+  }
+
+  main>div.fixed {
+    max-width: none;
+  }
+
+  main>div.w-10 {
+    display: none;
+  }
+
+  main>section,
+  main>footer {
+    height: 100svh;
+    min-height: 100svh;
+    padding-top: 16px;
+    padding-bottom: 16px;
+    justify-content: center;
+    scroll-snap-align: start;
+  }
+
+  /* backgrounds */
+  [aria-label="Tap to open wedding invitation"] {
+    max-width: none;
+  }
+
+  div:has(> img[src*="cover-bg"]) {
+    background: url('/images/cover-bg-wide.png') center/100% 100%,
+      url('/images/cover-bg.webp') center/cover;
+  }
+
+  #top>.section-bg-blend {
+    background: url('/images/couple-bg-wide.png') center/100% 100%,
+      url('/images/couple-bg.webp') center/cover;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  #family,
+  #scratch {
+    background: url('/images/family-bg-wide.png') center/100% 100%,
+      url('/images/family-bg.webp') center/cover;
+  }
+
+  #schedule {
+    background: url('/images/events-bg-wide.png') center/100% 100%,
+      linear-gradient(#FFF8EE, #FBE9DF, #FFF8EE);
+  }
+
+  #closing {
+    background: url('/images/closing-bg-wide.png') center/100% 100%,
+      url('/images/closing-bg.webp') center/cover;
+  }
+
+  img[src*="cover-bg"],
+  #top>.section-bg-blend img,
+  #family>img,
+  #scratch>img,
+  #closing>img {
+    visibility: hidden;
+  }
+
+  /* first screen */
+  #top img[alt="R and K monogram"] {
+    width: 12svh;
+    height: 12svh;
+  }
+
+  #top .gold-foil-deep.mt-3 {
+    max-width: 480px;
+    font-size: 2.7svh;
+  }
+
+  #top>div.my-1 {
+    flex: none;
+  }
+
+  #top h1,
+  #top h1~p {
+    font-size: 8.5svh;
+    line-height: 1.2;
+  }
+
+  #top>div.mt-auto {
+    padding-top: 0;
+  }
+
+  #top .w-44 {
+    width: 26svh;
+  }
+
+  /* family */
+  #family>.relative.z-10 {
+    max-width: 1000px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 3svh 24px;
+  }
+
+  #family>.relative.z-10>* {
+    margin: 0;
+  }
+
+  #family>.relative.z-10> :first-child,
+  #family>.relative.z-10> :last-child {
+    grid-column: 1 / -1;
+  }
+
+  #family p {
+    font-size: 3.2svh;
+  }
+
+  #family p.font-script {
+    font-size: 9svh;
+    line-height: 1.45;
+    padding: 0.2em 0.18em;
+    margin: -0.15em -0.18em;
+    overflow: visible;
+  }
+
+  /* save the date */
+  #scratch>.relative.z-10 {
+    max-width: 600px;
+  }
+
+  #scratch .mt-12 {
+    margin-top: 0;
+  }
+
+  /* events: start below the mandala, 3 equal-height aligned columns */
+  #schedule {
+    justify-content: flex-start;
+    padding-top: 26svh;
+  }
+
+  #schedule>.relative.z-10 {
+    max-width: 1020px;
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  #schedule .space-y-10 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: stretch;
+    gap: 28px;
+    margin-top: 2svh;
+  }
+
+  #schedule .timeline-event-row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+  }
+
+  #schedule .timeline-event-row>span {
+    display: none;
+  }
+
+  #schedule .timeline-event-row>div {
+    flex: 1;
+    margin-top: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  #schedule .timeline-event-row h3 {
+    min-height: 2.6em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #schedule .timeline-event-row div.mt-3 {
+    margin-top: auto;
+    padding-top: 14px;
+  }
+
+  #closing>.relative.z-10 {
+    max-width: 560px;
+  }
+}
+
+/* Hindi and Gujarati: more room so letters don't cut */
+html:lang(hi) :is(.gold-foil, .gold-foil-deep),
+html:lang(gu) :is(.gold-foil, .gold-foil-deep) {
+  line-height: 1.6 !important;
+  padding-top: 0.2em;
+  padding-bottom: 0.1em;
+}
+
+/* Smaller "Save the Date" heading so it stays on one line */
+html:lang(hi) h2.font-script,
+html:lang(gu) h2.font-script {
+  font-size: 30px;
+}
+
+/* Hindi */
+html:lang(hi) body * {
+  font-family: 'Tiro Devanagari Hindi', serif;
+}
+
+html:lang(hi) body .font-script {
+  font-family: 'Yatra One', serif;
+}
+
+/* Gujarati */
+html:lang(gu) body * {
+  font-family: 'Rasa', serif;
+}
+
+html:lang(gu) body .font-script {
+  font-family: 'Farsan', serif;
+}
+
+/* Wide letter spacing pulls these scripts apart */
+html:lang(hi) body *,
+html:lang(gu) body * {
+  letter-spacing: normal !important;
+}
+
+/* JM same as English */
+html:lang(hi) body p.monogram,
+html:lang(gu) body p.monogram {
+  font-family: 'Great Vibes', cursive;
+  font-size: 34px;
+}
+
+/* Darshanabhilashi and Prem se Nirmit */
+html:lang(hi) body p.welcome-text,
+html:lang(gu) body p.welcome-text {
+  font-size: 19px;
+  font-weight: 700;
+  color: #4F6B45;
+}
+
+html:lang(hi) body p.made-text,
+html:lang(gu) body p.made-text {
+  font-size: 16px;
+  font-weight: 700;
+  color: #8C6518;
+}
+
+/* Stylish names and headings */
+html:lang(hi) body .font-script {
+  font-family: 'Amita', serif;
+  font-weight: 700;
+}
+
+html:lang(gu) body .font-script {
+  font-family: 'Noto Serif Gujarati', serif;
+  font-weight: 700;
+}
+
+/* Keep intro line inside the arch */
+html:lang(gu) body #top p.gold-foil-deep.mt-3 {
+  font-family: 'Noto Serif Gujarati', serif;
+  max-width: 280px;
+  font-size: 17px;
+}
+
+/* "&" same as English */
+html:lang(hi) body #top span.font-script,
+html:lang(gu) body #top span.font-script {
+  font-family: 'Great Vibes', cursive;
+  font-weight: 400;
+}
+
+/* Hindi intro line, same as Gujarati */
+html:lang(hi) body #top p.gold-foil-deep.mt-3 {
+  font-family: 'Noto Serif Devanagari', serif;
+  max-width: 280px;
+  font-size: 15px;
+}
+
+/* Family screen: bigger text, Gujarati only */
+html:lang(gu) body #family p:not(.font-script) {
+  font-size: 18px;
+}
+
+html:lang(gu) body #family span.uppercase {
+  font-size: 15px;
+}
+
+/* Family screen: bigger text, English only */
+html:lang(en) body #family p:not(.font-script) {
+  font-size: 15px;
+}
+
+html:lang(en) body #family span.uppercase {
+  font-size: 10px;
+}
+
+/* Save the Date: fit the whole page in one screen */
+#scratch {
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
+#scratch > .relative.z-10 {
+  zoom: 0.85;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+#scratch .mt-12 {
+  margin-top: 0;
+}
+
+/* shorter phones */
+@media (max-height: 700px) {
+  #scratch > .relative.z-10 {
+    zoom: 0.72;
+  }
+}
+
+/* Bigger "Counting down..." line */
+#scratch p.italic {
+  font-size: 21px;
+  line-height: 1.5;
+}
