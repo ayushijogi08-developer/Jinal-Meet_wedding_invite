@@ -39,7 +39,7 @@ export function App() {
 
   // Try starting ambient music on load, and retry on first user interaction if autoplay is blocked
   useEffect(() => {
-    ambientAudio.start();
+    const autoTimer = window.setTimeout(() => ambientAudio.start(), 3000);
     const resumeOnGesture = () => {
       if (!ambientAudio.isMuted()) {
         ambientAudio.start();
@@ -47,6 +47,7 @@ export function App() {
     };
     window.addEventListener('click', resumeOnGesture);
     return () => {
+      window.clearTimeout(autoTimer);
       window.removeEventListener('click', resumeOnGesture);
     };
   }, []);
