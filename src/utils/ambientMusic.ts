@@ -6,10 +6,24 @@ class AmbientWeddingAudio {
     this.audio.loop = true;
     this.audio.preload = 'auto';   // start loading as soon as the page opens
     this.audio.volume = 0.35;      // full volume at once, no fade
+
+    let wasPlaying = false;
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        wasPlaying = !this.audio.paused;
+        this.audio.pause();
+      } else if (wasPlaying) {
+        this.start();
+      }
+    });
+
+    // when the page is closed or left
+    window.addEventListener('pagehide', () => this.audio.pause());
   }
 
   start() {
-    if (this.muted || !this.audio.paused) return;
+    if (this.muted || document.hidden || !this.audio.paused) return;
     this.audio.play().catch(() => {});  // blocked until the first tap
   }
 
